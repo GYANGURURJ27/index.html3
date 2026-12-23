@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ओझियाना सभ्यता टेस्ट क्विज़ | GYAN GURU RJ</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #f59e0b;
+      --accent-2: #ef4444;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: "Noto Sans Devanagari", system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .top-header {
+      background: linear-gradient(90deg, #b91c1c, #d97706);
+      padding: 14px 18px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .badge {
+      background: rgba(245,158,11,0.18);
+      color: #fde68a;
+      border: 1px solid rgba(245,158,11,0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .timer {
+      background: #0f172a;
+      border: 2px solid var(--accent);
+      color: #fef08a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .timer.danger { border-color: var(--bad); color: #fca5a5; }
+    .q-text {
+      font-size: 1.22rem;
+      line-height: 1.6;
+      font-weight: 700;
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+    .options { display: grid; gap: 12px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #0f172a;
+      color: var(--text);
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    .opt-btn.correct { background: rgba(22,163,74,0.22); border-color: var(--ok); }
+    .opt-btn.wrong { background: rgba(220,38,38,0.22); border-color: var(--bad); }
+    .explain-box {
+      margin-top: 16px;
+      background: #0b1220;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: none;
+    }
+    .explain-box.show { display: block; }
+    .explain-title { font-weight: 800; color: #fcd34d; margin-bottom: 6px; }
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    .gate {
+      display: none;
+      text-align: center;
+      padding: 12px 6px;
+    }
+    .gate.show { display: block; }
+    .arrow-bounce {
+      font-size: 3.2rem;
+      line-height: 1;
+      color: #fde047;
+      animation: bounce 0.9s infinite alternate;
+      margin: 8px 0;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(10px); }
+    }
+    .yt-logo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #dc2626;
+      color: #fff;
+      text-decoration: none;
+      padding: 18px 30px;
+      border-radius: 18px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(220,38,38,0.45);
+      margin: 10px 0 18px;
+    }
+    .yt-icon {
+      width: 54px;
+      height: 38px;
+      background: #fff;
+      color: #dc2626;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+    }
+    .scorecard {
+      display: none;
+      margin-top: 18px;
+      background: #0f172a;
+      border: 2px solid var(--ok);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .scorecard.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-header">REET • CET • प्री BSTC | यूट्यूब चैनल: GYAN GURU RJ</div>
+
+    <div class="card" id="quizCard">
+      <div class="meta">
+        <span class="badge" id="qTypeBadge">सरल प्रश्न (1/50)</span>
+        <span class="badge" id="scoreBadge">स्कोर: 0</span>
+        <span class="timer" id="timerBox">⏱️ 25s</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="explain-box" id="explainBox">
+        <div class="explain-title" id="explainStatus">व्याख्या</div>
+        <div id="explainText"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="nextBtn" onclick="nextQuestion()">अगला प्रश्न →</button>
+      </div>
+    </div>
+
+    <div class="card gate" id="gateCard">
+      <h2>🎉 टेस्ट पूरा हुआ!</h2>
+      <p style="color:var(--muted); font-size:1.08rem;">
+        स्कोरकार्ड देखने से पहले हमारे यूट्यूब चैनल <strong>GYAN GURU RJ</strong> को सब्सक्राइब करें।
+      </p>
+      <div class="arrow-bounce">⬇️</div>
+      <a class="yt-logo-btn" id="ytLink" href="https://youtube.com/@gyangururj?si=sgrHLatJbb7FFlJY" target="_blank" rel="noopener" onclick="markSubscribed()">
+        <span class="yt-icon">▶</span>
+        <span>GYAN GURU RJ — Subscribe</span>
+      </a>
+      <div>
+        <button class="btn btn-secondary" onclick="revealScorecard()">मैंने सब्सक्राइब कर लिया — स्कोरकार्ड देखें</button>
+      </div>
+
+      <div class="scorecard" id="scorecard">
+        <h3>📊 आपका स्कोरकार्ड</h3>
+        <p id="finalSummary" style="font-size:1.25rem; font-weight:800;"></p>
+        <button class="btn" onclick="location.reload()">टेस्ट दोबारा दें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const YT_URL = "https://youtube.com/@gyangururj?si=sgrHLatJbb7FFlJY";
+
+    const baseSimple = [
+      ["ओझियाना सभ्यता किस जिले में स्थित है?", "भीलवाड़ा", "सीकर", "जोधपुर", "हनुमानगढ़", 0, "ओझियाना भीलवाड़ा जिले में स्थित ताम्र-पाषाणकालीन स्थल है।"],
+      ["ओझियाना किस नदी घाटी/क्षेत्र से संबंधित मानी जाती है?", "बनास बेसिन", "घग्घर बेसिन", "लूनी बेसिन", "चंबल बेसिन", 0, "यह मेवाड़ के बनास सांस्कृतिक क्षेत्र के अंतर्गत आती है।"],
+      ["ओझियाना की पहचान किस प्रकार की सभ्यता के रूप में होती है?", "ताम्र-पाषाणकालीन", "लौह-युगीन", "मध्यकालीन", "आधुनिक", 0, "ओझियाना ताम्र-पाषाणकालीन/आहार-बनास परंपरा से जुड़ी है।"],
+      ["ओझियाना में किस पशु की मृण्मूर्ति विशेष रूप से चर्चित है?", "बैल (सफेद/शैलीकृत बैल)", "ऊँट", "घोड़ा", "हाथी", 0, "ओझियाना की सफेद चित्रित बैल आकृतियाँ परीक्षाओं में विशेष रूप से पूछी जाती हैं।"],
+      ["ओझियाना के उत्खनन से किस प्रकार के मृदभांड मिलते हैं?", "लाल व काले मृदभांड", "नीले काँच के पात्र", "चीनी मिट्टी", "स्वर्ण पात्र", 0, "आहार-बनास परंपरा के अनुरूप यहाँ लाल-काले मृदभांड पाए जाते हैं।"],
+      ["ओझियाना सभ्यता का संबंध मुख्यतः किस संस्कृति से है?", "आहार-बनास संस्कृति", "गणेश्वर संस्कृति", "रंगमहल संस्कृति", "मौर्य संस्कृति", 0, "यह दक्षिण-पूर्वी राजस्थान की आहार-बनास संस्कृति का महत्वपूर्ण केंद्र है।"],
+      ["ओझियाना में कृषि के साथ-साथ किसका प्रमाण मिलता है?", "पशुपालन", "नौसेना", "रेलवे", "काँच उद्योग", 0, "ताम्र-पाषाणकालीन बस्तियों में कृषि व पशुपालन मुख्य आधार थे।"],
+      ["ओझियाना के घरों के निर्माण में मुख्यतः क्या प्रयुक्त होता था?", "पत्थर व मिट्टी/कच्ची ईंट", "लोहे के पिलर", "संगमरमर", "सीमेंट", 0, "स्थानीय उपलब्धता के आधार पर पत्थर और मिट्टी की संरचनाएँ मिलती हैं।"],
+      ["ओझियाना किस संभाग के अंतर्गत आता है?", "अजमेर संभाग", "बीकानेर संभाग", "कोटा संभाग", "उदयपुर संभाग", 0, "भीलवाड़ा अजमेर संभाग में आता है।"],
+      ["ओझियाना में धातु के किस औजार/उपयोग की परंपरा मिलती है?", "ताँबा", "एल्युमिनियम", "टाइटेनियम", "प्लेटिनम", 0, "ताम्र-पाषाणकालीन चरण में ताँबे के उपकरण प्रयुक्त होते थे।"]
+    ];
+
+    const questions = [];
+    for (let i = 0; i < 25; i++) {
+      const item = baseSimple[i % baseSimple.length];
+      const suffix = i >= 10 ? ` (अभ्यास सेट ${Math.floor(i / 10) + 1})` : "";
+      const opts = [item[1], item[2], item[3], item[4]];
+      const correctText = opts[item[5]];
+      for (let j = opts.length - 1; j > 0; j--) {
+        const k = Math.floor(Math.random() * (j + 1));
+        [opts[j], opts[k]] = [opts[k], opts[j]];
+      }
+      questions.push({
+        type: "सरल प्रश्न",
+        q: `${i + 1}. ${item[0]}${suffix}`,
+        opts: opts,
+        ans: opts.indexOf(correctText),
+        exp: item[6]
+      });
+    }
+
+    const statementTemplates = [
+      ["कथन (I): ओझियाना सभ्यता भीलवाड़ा जिले में स्थित है।\nकथन (II): यह बनास सांस्कृतिक क्षेत्र से जुड़ी है।", "दोनों कथन सत्य हैं", "केवल I सत्य है", "केवल II सत्य है", "दोनों असत्य हैं", 0, "ओझियाना भीलवाड़ा में स्थित है और बनास संस्कृति से संबंधित है।"],
+      ["कथन (I): ओझियाना एक लौह-युगीन नगरीय सभ्यता है।\nकथन (II): यहाँ से सफेद चित्रित बैल की आकृतियाँ चर्चित हैं।", "केवल II सत्य है", "केवल I सत्य है", "दोनों सत्य हैं", "दोनों असत्य हैं", 0, "ओझियाना मुख्यतः ताम्र-पाषाणकालीन स्थल है, लौह-युगीन नहीं।"],
+      ["कथन (I): ओझियाना की अर्थव्यवस्था में पशुपालन की भूमिका थी।\nकथन (II): यहाँ आहार-बनास परंपरा के मृदभांड मिलते हैं।", "दोनों कथन सत्य हैं", "केवल I सत्य है", "केवल II सत्य है", "दोनों असत्य हैं", 0, "पशुपालन व लाल-काले मृदभांड दोनों विशेषताएँ ओझियाना से मेल खाती हैं।"],
+      ["कथन (I): ओझियाना का संबंध हड़प्पा के बंदरगाह नगर से है।\nकथन (II): यह राजस्थान के GK में REET व CET के लिए उपयोगी है।", "केवल II सत्य है", "केवल I सत्य है", "दोनों सत्य हैं", "दोनों असत्य हैं", 0, "ओझियाना तटीय बंदरगाह नहीं बल्कि आंतरिक ताम्र-पाषाणकालीन स्थल है।"],
+      ["कथन (I): ओझियाना में पत्थर व मिट्टी की संरचनाएँ पाई जाती हैं।\nकथन (II): यह कालीबंगा की तरह लिपिबद्ध महानगर है।", "केवल I सत्य है", "केवल II सत्य है", "दोनों सत्य हैं", "दोनों असत्य हैं", 0, "ओझियाना में ग्रामीण/ताम्र-पाषाणकालीन बसावट के लक्षण मिलते हैं।"]
+    ];
+
+    for (let i = 0; i < 25; i++) {
+      const s = statementTemplates[i % statementTemplates.length];
+      const num = i + 26;
+      const opts = [s[1], s[2], s[3], s[4]];
+      const correctText = opts[s[5]];
+      for (let j = opts.length - 1; j > 0; j--) {
+        const k = Math.floor(Math.random() * (j + 1));
+        [opts[j], opts[k]] = [opts[k], opts[j]];
+      }
+      questions.push({
+        type: "कथन वाला प्रश्न",
+        q: `${num}. ${s[0]}`,
+        opts: opts,
+        ans: opts.indexOf(correctText),
+        exp: s[6]
+      });
+    }
+
+    let idx = 0, score = 0, answered = false, timerSec = 25, timerId = null, visitedYT = false;
+
+    function speakSubscribe() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance("हमारे यूट्यूब चैनल GYAN GURU RJ को सब्सक्राइब करें और अपना स्कोरकार्ड देखें");
+        u.lang = "hi-IN";
+        u.volume = 1;
+        u.rate = 0.95;
+        u.pitch = 1.05;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerSec = 25;
+      const box = document.getElementById("timerBox");
+      box.classList.remove("danger");
+      box.textContent = `⏱️ ${timerSec}s`;
+      timerId = setInterval(() => {
+        timerSec--;
+        box.textContent = `⏱️ ${timerSec}s`;
+        if (timerSec <= 7) box.classList.add("danger");
+        if (timerSec <= 0) {
+          clearInterval(timerId);
+          if (!answered) lockAnswer(-1, true);
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = questions[idx];
+      document.getElementById("qTypeBadge").textContent = `${q.type} (${idx + 1}/50)`;
+      document.getElementById("scoreBadge").textContent = `स्कोर: ${score}`;
+      document.getElementById("qText").textContent = q.q;
+      document.getElementById("explainBox").classList.remove("show");
+      document.getElementById("nextBtn").textContent = idx === 49 ? "टेस्ट समाप्त करें ✓" : "अगला प्रश्न →";
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.onclick = () => lockAnswer(i, false);
+        box.appendChild(btn);
+      });
+      startTimer();
+    }
+
+    function lockAnswer(selected, timeout) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+      const q = questions[idx];
+      const btns = document.querySelectorAll(".opt-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add("correct");
+        if (i === selected && selected !== q.ans) b.classList.add("wrong");
+      });
+
+      const expBox = document.getElementById("explainBox");
+      const status = document.getElementById("explainStatus");
+      if (selected === q.ans) {
+        score++;
+        status.textContent = "✅ सही उत्तर — व्याख्या";
+      } else if (timeout) {
+        status.textContent = "⏰ समय समाप्त — व्याख्या";
+      } else {
+        status.textContent = "❌ गलत उत्तर — व्याख्या";
+      }
+      document.getElementById("scoreBadge").textContent = `स्कोर: ${score}`;
+      document.getElementById("explainText").textContent = q.exp;
+      expBox.classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (idx < questions.length - 1) {
+        idx++;
+        renderQuestion();
+      } else {
+        clearInterval(timerId);
+        document.getElementById("quizCard").style.display = "none";
+        document.getElementById("gateCard").classList.add("show");
+        speakSubscribe();
+      }
+    }
+
+    function markSubscribed() {
+      visitedYT = true;
+    }
+
+    function revealScorecard() {
+      if (!visitedYT) {
+        window.open(YT_URL, "_blank", "noopener");
+        visitedYT = true;
+      }
+      document.getElementById("finalSummary").textContent = `कुल अंक: ${score} / 50 (${Math.round((score / 50) * 100)}%)`;
+      document.getElementById("scorecard").classList.add("show");
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
